@@ -48,6 +48,16 @@
 			</properties>
 		</profile>
 	</profiles>
+
+
+
+
+
+
+
+
+
+
 	<repositories>
 	    <repository>
         <id>spring-releases</id>
@@ -108,19 +118,13 @@
 			<version>1.0.12</version>
 		</dependency>
 
-		<!-- ========= CLIENTE DINARDAP ======== -->
-		<dependency>
-			<groupId>ec.edu.ucuenca</groupId>
-			<artifactId>ucuenca-cliente-dinardap</artifactId>
- 			<version>0.0.17-SNAPSHOT</version> 
-		</dependency>		
-
 		<!--Generico Auditoria-->
 		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
 			<artifactId>ucuenca_generico_auditoria</artifactId>
 			<version>0.0.1-SNAPSHOT</version>
 		</dependency>
+
 		<!--Para GET and SET-->
 		<dependency>
 			<groupId>org.projectlombok</groupId>
@@ -128,15 +132,51 @@
 			<optional>true</optional>
 		</dependency>
 
+		<dependency>
+			<groupId>org.mapstruct</groupId>
+			<artifactId>mapstruct</artifactId>
+			<version>1.5.5.Final</version>
+		</dependency>
+
 
 	</dependencies>
 
 	<build>
 		<plugins>
-<!--			<plugin>-->
-<!--			<groupId>org.springframework.boot</groupId>-->
-<!--			<artifactId>spring-boot-maven-plugin</artifactId>-->
-<!--			</plugin>-->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>1.18.30</version>
+						</path>
+						<path>
+							<groupId>org.mapstruct</groupId>
+							<artifactId>mapstruct-processor</artifactId>
+							<version>1.5.5.Final</version>
+						</path>
+					</annotationProcessorPaths>
+					<compilerArgs>
+						<arg>-Amapstruct.defaultComponentModel=spring</arg>
+					</compilerArgs>
+				</configuration>
+			</plugin>
+
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<excludes>
+						<exclude>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+						</exclude>
+					</excludes>
+				</configuration>
+			</plugin>
 					
 
 		</plugins>
