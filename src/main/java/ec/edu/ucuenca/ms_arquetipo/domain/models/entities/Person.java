@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ms_arquetipo.arquetipo.domain.models.entities;
+package ec.edu.ucuenca.ms_arquetipo.domain.models.entities;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -9,7 +9,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
-public class Arquetipo {
+public class Person {
 
         private Long id;
 
