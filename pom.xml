@@ -19,6 +19,12 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+		<java.version>17</java.version>
+	</properties>
+
 	<profiles>
 		<profile>
 			<id>des</id>
@@ -49,15 +55,6 @@
 		</profile>
 	</profiles>
 
-
-
-
-
-
-
-
-
-
 	<repositories>
 	    <repository>
         <id>spring-releases</id>
@@ -82,11 +79,6 @@
      		<url>http://artifactory.ucuenca.edu.ec:8081/artifactory/libs-release</url>
     	</repository>
 	</repositories>
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<java.version>17</java.version>
-	</properties>
 
 	<dependencies>
 		<dependency>
@@ -96,33 +88,22 @@
 
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-jersey</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.hibernate</groupId>
-			<artifactId>hibernate-envers</artifactId>
-			<version>6.2.6.Final</version>
 		</dependency>
 
 		<!-- =========UTIL UCUENCA ======== -->
 		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
 			<artifactId>ucuenca-util</artifactId>
-			<version>1.0.12</version>
+			<version>2.0.0-SNAPSHOT</version>
 		</dependency>
 
 		<!--Generico Auditoria-->
+		<!--Debemos compilar localmente el ucuenca_generico_auditoria con la rama jdk17-->
 		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
 			<artifactId>ucuenca_generico_auditoria</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
+			<version>0.0.3-SNAPSHOT</version>
 		</dependency>
 
 		<!--Para GET and SET-->
@@ -137,8 +118,6 @@
 			<artifactId>mapstruct</artifactId>
 			<version>1.5.5.Final</version>
 		</dependency>
-
-
 	</dependencies>
 
 	<build>
@@ -177,10 +156,6 @@
 					</excludes>
 				</configuration>
 			</plugin>
-					
-
 		</plugins>
-
 	</build>
-
 </project>
