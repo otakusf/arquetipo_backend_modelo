@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ms_arquetipo;
+package ec.edu.ucuenca.msarquetipo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

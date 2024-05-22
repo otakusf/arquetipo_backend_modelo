@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ms_arquetipo.infrestructura.out.persistences.entities;
+package ec.edu.ucuenca.msarquetipo.infrestructura.out.persistences.entities;
 
 import java.io.Serializable;
 import jakarta.persistence.Column;

@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ms_arquetipo.domain.models.entities;
+package ec.edu.ucuenca.msarquetipo.domain.models.entities;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

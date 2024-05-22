@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.ms_arquetipo.infrestructura.in.dto;
+package ec.edu.ucuenca.msarquetipo.infrestructura.in.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

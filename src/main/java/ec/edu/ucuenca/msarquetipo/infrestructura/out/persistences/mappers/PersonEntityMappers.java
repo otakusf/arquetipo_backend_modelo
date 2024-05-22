@@ -1,7 +1,7 @@
-package ec.edu.ucuenca.ms_arquetipo.infrestructura.out.persistences.mappers;
+package ec.edu.ucuenca.msarquetipo.infrestructura.out.persistences.mappers;
 
-import ec.edu.ucuenca.ms_arquetipo.domain.models.entities.Person;
-import ec.edu.ucuenca.ms_arquetipo.infrestructura.out.persistences.entities.PersonEntity;
+import ec.edu.ucuenca.msarquetipo.domain.models.entities.Person;
+import ec.edu.ucuenca.msarquetipo.infrestructura.out.persistences.entities.PersonEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 

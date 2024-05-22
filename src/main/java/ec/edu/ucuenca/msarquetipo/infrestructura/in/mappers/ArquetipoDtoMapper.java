@@ -1,8 +1,8 @@
-package ec.edu.ucuenca.ms_arquetipo.infrestructura.in.mappers;
+package ec.edu.ucuenca.msarquetipo.infrestructura.in.mappers;
 
 
-import ec.edu.ucuenca.ms_arquetipo.infrestructura.in.dto.ArquetipoDto;
-import ec.edu.ucuenca.ms_arquetipo.domain.models.entities.Person;
+import ec.edu.ucuenca.msarquetipo.infrestructura.in.dto.ArquetipoDto;
+import ec.edu.ucuenca.msarquetipo.domain.models.entities.Person;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 
