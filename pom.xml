@@ -1,186 +1,165 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-	<modelVersion>4.0.0</modelVersion>
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
 
-	<groupId>ec.edu.ucuenca</groupId>
-	<artifactId>arquetipo-modelado</artifactId>
-	<version>${VERSION_NUMBER}</version>
-	<packaging>jar</packaging>
+    <groupId>ec.edu.ucuenca</groupId>
+    <artifactId>arquetipo-modelado</artifactId>
+    <version>${VERSION_NUMBER}</version>
+    <packaging>jar</packaging>
 
-	<name>arquetipo-modelado</name>
-	<description>Proyecto para el manejo del modelado de arquetipo</description>
+    <name>uc-person-domain</name>
+    <description>Proyecto para el manejo del modelado de arquetipo</description>
 
-	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.0.4</version>
-		<relativePath /> <!-- lookup parent from repository -->
-	</parent>
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.0.4</version>
+        <relativePath/>  <!-- lookup parent from repository -->
+    </parent>
 
-	<profiles>
-		<profile>
-			<id>des</id>
-			<activation>
-				<activeByDefault>true</activeByDefault>
-			</activation>
-			<properties>
-				<VERSION_NUMBER>2.0-SNAPSHOT</VERSION_NUMBER>
-			</properties>
-		</profile>
-		<profile>
-			<id>pru</id>
-			<properties>
-				<VERSION_NUMBER>2.0-test-SNAPSHOT</VERSION_NUMBER>
-			</properties>
-		</profile>
-		<profile>
-			<id>preprod</id>
-			<properties>
-				<VERSION_NUMBER>2.0-preprod-SNAPSHOT</VERSION_NUMBER>
-			</properties>
-		</profile>
-		<profile>
-			<id>prod</id>
-			<properties>
-				<VERSION_NUMBER>2.0-RELEASE</VERSION_NUMBER>
-			</properties>
-		</profile>
-	</profiles>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <java.version>17</java.version>
+    </properties>
 
 
+    <profiles>
+        <profile>
+            <id>des</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <VERSION_NUMBER>2.1-SNAPSHOT</VERSION_NUMBER>
+            </properties>
+        </profile>
+        <profile>
+            <id>pru</id>
+            <properties>
+                <VERSION_NUMBER>2.1-test-SNAPSHOT</VERSION_NUMBER>
+            </properties>
+        </profile>
+        <profile>
+            <id>preprod</id>
+            <properties>
+                <VERSION_NUMBER>2.1-preprod-SNAPSHOT</VERSION_NUMBER>
+            </properties>
+        </profile>
+        <profile>
+            <id>prod</id>
+            <properties>
+                <VERSION_NUMBER>2.1-RELEASE</VERSION_NUMBER>
+            </properties>
+        </profile>
 
 
+        <profile>
+            <id>build</id>
+            <properties>
+                <VERSION_NUMBER>2.1-Build</VERSION_NUMBER>
+            </properties>
+
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-compiler-plugin</artifactId>
+                        <configuration>
+                            <annotationProcessorPaths>
+                                <path>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok</artifactId>
+                                    <version>1.18.30</version>
+                                </path>
+                                <path>
+                                    <groupId>org.mapstruct</groupId>
+                                    <artifactId>mapstruct-processor</artifactId>
+                                    <version>1.5.5.Final</version>
+                                </path>
+                            </annotationProcessorPaths>
+                            <compilerArgs>
+                                <arg>-Amapstruct.defaultComponentModel=spring</arg>
+                            </compilerArgs>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.springframework.boot</groupId>
+                        <artifactId>spring-boot-maven-plugin</artifactId>
+                        <configuration>
+                            <excludes>
+                                <exclude>
+                                    <groupId>org.projectlombok</groupId>
+                                    <artifactId>lombok</artifactId>
+                                </exclude>
+                            </excludes>
+                        </configuration>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.cxf</groupId>
+                        <artifactId>cxf-codegen-plugin</artifactId>
+                        <version>2.6.1</version>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+
+    </profiles>
 
 
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-jersey</artifactId>
+        </dependency>
+
+        <!-- =========UTIL UCUENCA ======== -->
+        <dependency>
+            <groupId>ec.edu.ucuenca</groupId>
+            <artifactId>ucuenca-util</artifactId>
+            <version>2.0.0-SNAPSHOT</version>
+            <type>jar</type>
+        </dependency>
+
+        <!--Generico Auditoria-->
+        <dependency>
+            <groupId>ec.edu.ucuenca</groupId>
+            <artifactId>ucuenca_generico_auditoria</artifactId>
+            <version>0.0.3-SNAPSHOT</version>
+            <type>jar</type>
+        </dependency>
 
 
+        <!--Para GET and SET-->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
+        </dependency>
 
+        <dependency>
+            <groupId>org.mapstruct</groupId>
+            <artifactId>mapstruct</artifactId>
+            <version>1.5.5.Final</version>
+        </dependency>
 
-	<repositories>
-	    <repository>
-        <id>spring-releases</id>
-        <url>https://repo.spring.io/libs-release</url>
-    	</repository>
-		<repository>
-			<id>spring-milestones</id>
-			<name>Spring Milestones</name>
-			<url>https://repo.spring.io/milestone</url>
-		</repository>
-		<repository>
-        	<releases>
-         	 <enabled>true</enabled>
-         	 <updatePolicy>always</updatePolicy>
-          	<checksumPolicy>fail</checksumPolicy>
-        	</releases>
-     		<snapshots>
-      		 	<enabled>true</enabled>
-     		</snapshots>
-     		<id>artifact-central</id>
-     		<name>libs-release</name>
-     		<url>http://artifactory.ucuenca.edu.ec:8081/artifactory/libs-release</url>
-    	</repository>
-	</repositories>
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-		<java.version>17</java.version>
-	</properties>
-
-	<dependencies>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-test</artifactId>
-			<scope>test</scope>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-jersey</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.hibernate</groupId>
-			<artifactId>hibernate-envers</artifactId>
-			<version>6.2.6.Final</version>
-		</dependency>
-
-		<!-- =========UTIL UCUENCA ======== -->
-		<dependency>
-			<groupId>ec.edu.ucuenca</groupId>
-			<artifactId>ucuenca-util</artifactId>
-			<version>1.0.12</version>
-		</dependency>
-
-		<!--Generico Auditoria-->
-		<dependency>
-			<groupId>ec.edu.ucuenca</groupId>
-			<artifactId>ucuenca_generico_auditoria</artifactId>
-			<version>0.0.1-SNAPSHOT</version>
-		</dependency>
-
-		<!--Para GET and SET-->
-		<dependency>
-			<groupId>org.projectlombok</groupId>
-			<artifactId>lombok</artifactId>
-			<optional>true</optional>
-		</dependency>
-
-		<dependency>
-			<groupId>org.mapstruct</groupId>
-			<artifactId>mapstruct</artifactId>
-			<version>1.5.5.Final</version>
-		</dependency>
-
-
-	</dependencies>
-
-	<build>
-		<plugins>
-			<plugin>
-				<groupId>org.apache.maven.plugins</groupId>
-				<artifactId>maven-compiler-plugin</artifactId>
-				<configuration>
-					<annotationProcessorPaths>
-						<path>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-							<version>1.18.30</version>
-						</path>
-						<path>
-							<groupId>org.mapstruct</groupId>
-							<artifactId>mapstruct-processor</artifactId>
-							<version>1.5.5.Final</version>
-						</path>
-					</annotationProcessorPaths>
-					<compilerArgs>
-						<arg>-Amapstruct.defaultComponentModel=spring</arg>
-					</compilerArgs>
-				</configuration>
-			</plugin>
-
-			<plugin>
-				<groupId>org.springframework.boot</groupId>
-				<artifactId>spring-boot-maven-plugin</artifactId>
-				<configuration>
-					<excludes>
-						<exclude>
-							<groupId>org.projectlombok</groupId>
-							<artifactId>lombok</artifactId>
-						</exclude>
-					</excludes>
-				</configuration>
-			</plugin>
-					
-
-		</plugins>
-
-	</build>
+    </dependencies>
 
 </project>
