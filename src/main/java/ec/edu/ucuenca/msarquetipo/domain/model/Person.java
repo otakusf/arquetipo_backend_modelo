@@ -1,4 +1,4 @@
-package ec.edu.ucuenca.msarquetipo.infrastructure.in.dto;
+package ec.edu.ucuenca.msarquetipo.domain.model;
 
 import lombok.*;
 
@@ -6,7 +6,7 @@ import lombok.*;
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
-public class PersonDto {
+public class Person {
 
         private Long idPerson;
 
