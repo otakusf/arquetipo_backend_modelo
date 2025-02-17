@@ -12,13 +12,6 @@
 	<name>arquetipo-modelado</name>
 	<description>Proyecto para el manejo del modelado de arquetipo</description>
 
-	<parent>
-		<groupId>org.springframework.boot</groupId>
-		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.0.4</version>
-		<relativePath /> <!-- lookup parent from repository -->
-	</parent>
-
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -32,118 +25,45 @@
 				<activeByDefault>true</activeByDefault>
 			</activation>
 			<properties>
-				<VERSION_NUMBER>2.0-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_NUMBER>1.0-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_UCUENCA_UTIL_NUMBER>2.0-SNAPSHOT</VERSION_UCUENCA_UTIL_NUMBER>
+				<VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>0.0.3-SNAPSHOT</VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>
 			</properties>
 		</profile>
 		<profile>
 			<id>pru</id>
 			<properties>
-				<VERSION_NUMBER>2.0-test-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_NUMBER>1.0-test-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_UCUENCA_UTIL_NUMBER>2.0-SNAPSHOT</VERSION_UCUENCA_UTIL_NUMBER>
+				<VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>2.0-SNAPSHOT</VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>
 			</properties>
 		</profile>
 		<profile>
 			<id>preprod</id>
 			<properties>
-				<VERSION_NUMBER>2.0-preprod-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_NUMBER>1.0-preprod-SNAPSHOT</VERSION_NUMBER>
+				<VERSION_UCUENCA_UTIL_NUMBER>2.0-SNAPSHOT</VERSION_UCUENCA_UTIL_NUMBER>
+				<VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>2.0-SNAPSHOT</VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>
 			</properties>
 		</profile>
 		<profile>
 			<id>prod</id>
 			<properties>
-				<VERSION_NUMBER>2.0-RELEASE</VERSION_NUMBER>
+				<VERSION_NUMBER>1.0-RELEASE</VERSION_NUMBER>
+				<VERSION_UCUENCA_UTIL_NUMBER>2.0-SNAPSHOT</VERSION_UCUENCA_UTIL_NUMBER>
+				<VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>2.0-SNAPSHOT</VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER>
 			</properties>
-		</profile>
-		<profile>
-			<id>build</id>
-			<properties>
-				<VERSION_NUMBER>2.0-Build</VERSION_NUMBER>
-			</properties>
-			<build>
-				<plugins>
-					<plugin>
-						<groupId>org.apache.maven.plugins</groupId>
-						<artifactId>maven-compiler-plugin</artifactId>
-						<configuration>
-							<annotationProcessorPaths>
-								<path>
-									<groupId>org.projectlombok</groupId>
-									<artifactId>lombok</artifactId>
-									<version>1.18.30</version>
-								</path>
-								<path>
-									<groupId>org.mapstruct</groupId>
-									<artifactId>mapstruct-processor</artifactId>
-									<version>1.5.5.Final</version>
-								</path>
-							</annotationProcessorPaths>
-							<compilerArgs>
-								<arg>-Amapstruct.defaultComponentModel=spring</arg>
-							</compilerArgs>
-						</configuration>
-					</plugin>
-					<plugin>
-						<groupId>org.springframework.boot</groupId>
-						<artifactId>spring-boot-maven-plugin</artifactId>
-						<configuration>
-							<excludes>
-								<exclude>
-									<groupId>org.projectlombok</groupId>
-									<artifactId>lombok</artifactId>
-								</exclude>
-							</excludes>
-						</configuration>
-					</plugin>
-					<plugin>
-						<groupId>org.apache.cxf</groupId>
-						<artifactId>cxf-codegen-plugin</artifactId>
-						<version>2.6.1</version>
-					</plugin>
-				</plugins>
-			</build>
 		</profile>
 	</profiles>
 
-	<repositories>
-	    <repository>
-        <id>spring-releases</id>
-        <url>https://repo.spring.io/libs-release</url>
-    	</repository>
-		<repository>
-			<id>spring-milestones</id>
-			<name>Spring Milestones</name>
-			<url>https://repo.spring.io/milestone</url>
-		</repository>
-		<repository>
-        	<releases>
-         	 <enabled>true</enabled>
-         	 <updatePolicy>always</updatePolicy>
-          	<checksumPolicy>fail</checksumPolicy>
-        	</releases>
-     		<snapshots>
-      		 	<enabled>true</enabled>
-     		</snapshots>
-     		<id>artifact-central</id>
-     		<name>libs-release</name>
-     		<url>http://artifactory.ucuenca.edu.ec:8081/artifactory/libs-release</url>
-    	</repository>
-	</repositories>
-
 	<dependencies>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa</artifactId>
-		</dependency>
-
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-jersey</artifactId>
-		</dependency>
 
 		<!-- =========UTIL UCUENCA ======== -->
 		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
 			<artifactId>ucuenca-util</artifactId>
 			<version>2.0.0-SNAPSHOT</version>
+			<!-- <version>${VERSION_UCUENCA_UTIL_NUMBER}</version> -->
 		</dependency>
 
 		<!--Generico Auditoria-->
@@ -151,7 +71,7 @@
 		<dependency>
 			<groupId>ec.edu.ucuenca</groupId>
 			<artifactId>ucuenca_generico_auditoria</artifactId>
-			<version>0.0.3-SNAPSHOT</version>
+			<version>${VERSION_UCUENCA_GENERICO_AUDITORIA_NUMBER}</version>
 		</dependency>
 
 		<!--Para GET and SET-->
@@ -159,6 +79,7 @@
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
 			<optional>true</optional>
+			<version>1.18.36</version>
 		</dependency>
 
 		<dependency>
